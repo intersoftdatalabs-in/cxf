@@ -46,7 +46,7 @@
     </build>
     <dependencies>
         <dependency>
-            <groupId>org.apache.cxf</groupId>
+            <groupId>com.intsof.lts.cxf</groupId>
             <artifactId>cxf-core</artifactId>
             <version>${cxf.version}</version>
         </dependency>

@@ -25,9 +25,9 @@
     <description>Apache CXF WADL2Java Code Generation Maven2 Plugin</description>
     <url>https://cxf.apache.org</url>
     <parent>
-        <groupId>org.apache.cxf</groupId>
+        <groupId>com.intsof.lts.cxf</groupId>
         <artifactId>cxf-maven-plugins</artifactId>
-        <version>3.5.11</version>
+        <version>3.5.11.1</version>
     </parent>
     <properties>
         <cxf.module.name>org.apache.cxf.plugin.wadl2java</cxf.module.name>
@@ -74,12 +74,12 @@
             <version>${cxf.plexus-archiver.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.cxf</groupId>
+            <groupId>com.intsof.lts.cxf</groupId>
             <artifactId>cxf-tools-common</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.cxf</groupId>
+            <groupId>com.intsof.lts.cxf</groupId>
             <artifactId>cxf-tools-wadlto-jaxrs</artifactId>
             <version>${project.version}</version>
         </dependency>

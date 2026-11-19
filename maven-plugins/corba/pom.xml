@@ -25,9 +25,9 @@
     <description>Apache CXF CORBA Tools Maven2 Plugins</description>
     <url>https://cxf.apache.org</url>
     <parent>
-        <groupId>org.apache.cxf</groupId>
+        <groupId>com.intsof.lts.cxf</groupId>
         <artifactId>cxf-maven-plugins</artifactId>
-        <version>3.5.11</version>
+        <version>3.5.11.1</version>
     </parent>
     <properties>
         <cxf.module.name>org.apache.cxf.plugin.corbatools</cxf.module.name>
@@ -67,7 +67,7 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>org.apache.cxf</groupId>
+            <groupId>com.intsof.lts.cxf</groupId>
             <artifactId>cxf-tools-corba</artifactId>
             <version>${project.version}</version>
         </dependency>

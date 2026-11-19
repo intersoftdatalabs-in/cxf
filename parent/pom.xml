@@ -19,9 +19,9 @@
 -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
     <parent>
-        <groupId>org.apache.cxf</groupId>
+        <groupId>com.intsof.lts.cxf</groupId>
         <artifactId>cxf</artifactId>
-        <version>3.5.11</version>
+        <version>3.5.11.1</version>
     </parent>
     <modelVersion>4.0.0</modelVersion>
     <artifactId>cxf-parent</artifactId>
@@ -698,7 +698,7 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
-                <groupId>org.apache.cxf</groupId>
+                <groupId>com.intsof.lts.cxf</groupId>
                 <artifactId>cxf-bom</artifactId>
                 <version>${project.version}</version>
                 <type>pom</type>
@@ -707,12 +707,12 @@
 
             <!-- cxf internal test modules -->
             <dependency>
-                <groupId>org.apache.cxf</groupId>
+                <groupId>com.intsof.lts.cxf</groupId>
                 <artifactId>cxf-rt-javascript-tests</artifactId>
                 <version>${project.version}</version>
             </dependency>
             <dependency>
-                <groupId>org.apache.cxf</groupId>
+                <groupId>com.intsof.lts.cxf</groupId>
                 <artifactId>cxf-tools-wsdlto-test</artifactId>
                 <version>${project.version}</version>
             </dependency>

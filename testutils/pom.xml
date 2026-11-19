@@ -25,9 +25,9 @@
     <description>Apache CXF Test Utilities</description>
     <url>https://cxf.apache.org</url>
     <parent>
-        <groupId>org.apache.cxf</groupId>
+        <groupId>com.intsof.lts.cxf</groupId>
         <artifactId>cxf-parent</artifactId>
-        <version>3.5.11</version>
+        <version>3.5.11.1</version>
         <relativePath>../parent/pom.xml</relativePath>
     </parent>
     <properties>
@@ -48,12 +48,12 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>org.apache.cxf</groupId>
+            <groupId>com.intsof.lts.cxf</groupId>
             <artifactId>cxf-core</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.cxf</groupId>
+            <groupId>com.intsof.lts.cxf</groupId>
             <artifactId>cxf-rt-wsdl</artifactId>
             <version>${project.version}</version>
         </dependency>
@@ -166,7 +166,7 @@
                 </executions>
             </plugin-->
             <plugin>
-                <groupId>org.apache.cxf</groupId>
+                <groupId>com.intsof.lts.cxf</groupId>
                 <artifactId>cxf-codegen-plugin</artifactId>
                 <version>${project.version}</version>
                 <dependencies>

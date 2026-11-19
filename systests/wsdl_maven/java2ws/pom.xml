@@ -24,9 +24,9 @@
     <name>Test for writing wsdl to repo</name>
     <description>Test for writing wsdl to repo</description>
     <parent>
-        <groupId>org.apache.cxf</groupId>
+        <groupId>com.intsof.lts.cxf</groupId>
         <artifactId>cxf-parent</artifactId>
-        <version>3.5.11</version>
+        <version>3.5.11.1</version>
         <relativePath>../../../parent/pom.xml</relativePath>
     </parent>
     
@@ -37,17 +37,17 @@
     <build>
         <plugins>
             <plugin>
-                <groupId>org.apache.cxf</groupId>
+                <groupId>com.intsof.lts.cxf</groupId>
                 <artifactId>cxf-java2ws-plugin</artifactId>
                 <version>${project.version}</version>
                 <dependencies>
                     <dependency>
-                        <groupId>org.apache.cxf</groupId>
+                        <groupId>com.intsof.lts.cxf</groupId>
                         <artifactId>cxf-rt-frontend-jaxws</artifactId>
                         <version>${project.version}</version>
                     </dependency>
                     <dependency>
-                        <groupId>org.apache.cxf</groupId>
+                        <groupId>com.intsof.lts.cxf</groupId>
                         <artifactId>cxf-rt-frontend-simple</artifactId>
                         <version>${project.version}</version>
                     </dependency>
@@ -128,12 +128,12 @@
     </build>
     <dependencies>
         <dependency>
-            <groupId>org.apache.cxf</groupId>
+            <groupId>com.intsof.lts.cxf</groupId>
             <artifactId>cxf-rt-frontend-jaxws</artifactId>
             <version>${project.version}</version>
         </dependency>
         <dependency>
-            <groupId>org.apache.cxf</groupId>
+            <groupId>com.intsof.lts.cxf</groupId>
             <artifactId>cxf-tools-common</artifactId>
             <version>${project.version}</version>
         </dependency>

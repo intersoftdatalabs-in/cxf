@@ -36,7 +36,7 @@
         </executions>
       </plugin>
       <plugin>
-        <groupId>org.apache.cxf</groupId>
+        <groupId>com.intsof.lts.cxf</groupId>
         <artifactId>cxf-codegen-plugin</artifactId>
         <version>@project.version@</version>
         <executions>

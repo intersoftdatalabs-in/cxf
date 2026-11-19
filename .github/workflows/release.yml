@@ -1,0 +1,64 @@
+name: Release and Publish Java 8 LTS Distribution
+
+on:
+  push:
+    tags:
+      - 'v3.5.11.*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  build-and-publish:
+    runs-on: ubuntu-latest
+    env:
+      MAVEN_USERNAME: ${{ github.actor }}
+      MAVEN_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout Source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '8'
+          cache: 'maven'
+          server-id: github
+          server-username: MAVEN_USERNAME
+          server-password: MAVEN_PASSWORD
+
+      - name: Build and Install Consumed Modules (JDK 8)
+        run: |
+          mvn install -N -B -ntp -DskipTests -Dmaven.test.skip.exec=true -Dcheckstyle.skip=true -Dpmd.skip=true
+          mvn clean install -B -ntp -pl parent,bom,core,rt/features/logging,rt/frontend/jaxrs,rt/rs/client,rt/rs/extensions/providers,rt/rs/description-common-openapi,rt/rs/description-openapi-v3,rt/rs/description-swagger-ui,rt/security,rt/transports/http,rt/transports/http-jetty,rt/transports/local -am -DskipTests -Dmaven.test.skip.exec=true -Dcheckstyle.skip=true -Dpmd.skip=true
+
+      - name: Run Security & Style Verification Tests
+        run: |
+          mvn validate -B -ntp -pl core,rt/frontend/jaxrs -Dmaven.build.cache.enabled=false
+          mvn test -B -ntp -pl core -Dtest=EndpointReferenceUtilsTest,URIResolverTest,TLSParameterJaxBUtilsTest,AttachmentDeserializerTest,CompressionUtilsTest -Dcheckstyle.skip=true -Dpmd.skip=true
+          mvn test -B -ntp -pl rt/frontend/jaxrs -Dtest=FormUtilsTest,FormEncodingProviderTest,MultipartProviderTest -Dcheckstyle.skip=true -Dpmd.skip=true
+
+      - name: Verify JDK 8 Bytecode Compatibility (major <= 52)
+        run: |
+          for cls in \
+            core/target/classes/org/apache/cxf/ws/addressing/EndpointReferenceUtils.class \
+            core/target/classes/org/apache/cxf/attachment/AttachmentDeserializerUtil.class \
+            rt/frontend/jaxrs/target/classes/org/apache/cxf/jaxrs/ext/MessageContextImpl.class; do
+            MAJOR=$(javap -v "$cls" | awk '/major version:/ {print $3; exit}')
+            echo "$cls major version: $MAJOR"
+            test -n "$MAJOR" && test "$MAJOR" -le 52
+          done
+
+      - name: Deploy Consumed Modules to GitHub Packages
+        run: |
+          mvn deploy -N -B -ntp -DskipTests -Dmaven.test.skip.exec=true -Dcheckstyle.skip=true -Dpmd.skip=true
+          mvn deploy -B -ntp -pl parent,bom,core,rt/features/logging,rt/frontend/jaxrs,rt/rs/client,rt/rs/extensions/providers,rt/rs/description-common-openapi,rt/rs/description-openapi-v3,rt/rs/description-swagger-ui,rt/security,rt/transports/http,rt/transports/http-jetty,rt/transports/local -am -DskipTests -Dmaven.test.skip.exec=true -Dcheckstyle.skip=true -Dpmd.skip=true
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          generate_release_notes: true
