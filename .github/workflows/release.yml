@@ -54,7 +54,6 @@ jobs:
 
       - name: Deploy Consumed Modules to GitHub Packages
         run: |
-          mvn deploy -N -B -ntp -DskipTests -Dmaven.test.skip.exec=true -Dcheckstyle.skip=true -Dpmd.skip=true
           mvn deploy -B -ntp -pl parent,bom,core,rt/features/logging,rt/frontend/jaxrs,rt/rs/client,rt/rs/extensions/providers,rt/rs/description-common-openapi,rt/rs/description-openapi-v3,rt/rs/description-swagger-ui,rt/security,rt/transports/http,rt/transports/http-jetty,rt/transports/local -am -DskipTests -Dmaven.test.skip.exec=true -Dcheckstyle.skip=true -Dpmd.skip=true
 
       - name: Create GitHub Release
