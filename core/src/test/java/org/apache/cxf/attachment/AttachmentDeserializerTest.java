@@ -845,7 +845,7 @@ public class AttachmentDeserializerTest {
             () -> {
                 // Exercise iterator() path
                 for (Map.Entry<String, DataHandler> entry : attachments.createDataHandlerMap().entrySet()) {
-                    // Do nothing, just force loading
+                    assertNotNull(entry);
                 }
             });
     }
@@ -878,7 +878,7 @@ public class AttachmentDeserializerTest {
             () -> {
                 // Exercise iterator() path
                 for (Attachment attachment : msg.getAttachments()) {
-                    // Do nothing, just force loading
+                    assertNotNull(attachment);
                 }
             }
         );

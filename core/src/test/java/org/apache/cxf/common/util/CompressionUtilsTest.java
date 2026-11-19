@@ -39,7 +39,7 @@ public class CompressionUtilsTest {
         byte[] deflated = CompressionUtils.deflate(original, true);
 
         InputStream inflated = CompressionUtils.inflate(deflated, true);
-        assertArrayEquals(original, IOUtils.readBytesFromStream(inflated, original.length));
+        assertArrayEquals(original, IOUtils.readBytesFromStream(inflated));
     }
 
     @Test
@@ -49,7 +49,7 @@ public class CompressionUtilsTest {
         byte[] deflated = CompressionUtils.deflate(original, true);
 
         InputStream inflated = CompressionUtils.inflate(deflated, true, original.length);
-        assertArrayEquals(original, IOUtils.readBytesFromStream(inflated, original.length));
+        assertArrayEquals(original, IOUtils.readBytesFromStream(inflated));
     }
 
     @Test
