@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "fork_id": "cxf-3.5",
+  "projects": [
+    {
+      "id": "percussioncms-java8",
+      "repo": "https://github.com/intersoftdatalabs-in/percussioncms-java8",
+      "default_branch": "main",
+      "active": true,
+      "consumed_artifacts": [
+        "cxf-core",
+        "cxf-rt-frontend-jaxrs",
+        "cxf-rt-rs-client",
+        "cxf-rt-rs-extension-providers",
+        "cxf-rt-rs-service-description-common-openapi",
+        "cxf-rt-rs-service-description-openapi-v3",
+        "cxf-rt-rs-service-description-swagger-ui",
+        "cxf-rt-security",
+        "cxf-rt-transports-http",
+        "cxf-rt-transports-http-jetty",
+        "cxf-rt-transports-local"
+      ]
+    }
+  ]
+}
